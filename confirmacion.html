@@ -40,8 +40,14 @@
       <li>Si es un regalo, te mandamos también el certificado para imprimir.</li>
     </ul>
 
+    <div id="avisar" hidden>
+      <h2>¿Ya pagaste? Avisanos por WhatsApp</h2>
+      <p>Así te ubicamos más rápido y te mandamos el libro apenas veamos el pago.</p>
+      <p style="margin-top:16px"><a class="btn linea" id="btn-avisar" href="https://wa.me/5493731456632" target="_blank" rel="noopener">Avisar por WhatsApp</a></p>
+    </div>
+
     <h2>¿Pagás desde una cuenta a nombre de otra persona?</h2>
-    <p>No pasa nada. Mandanos el comprobante por WhatsApp al <b>3731456632</b> y te lo enviamos igual.</p>
+    <p>No pasa nada. Mandanos el comprobante por WhatsApp al <a href="https://wa.me/5493731456632" target="_blank" rel="noopener"><b>3731 456632</b></a> y te lo enviamos igual.</p>
   </div>
 </main>
 
@@ -51,5 +57,17 @@
     <span>© 2026 Juan Cruz Rivero Aspek · <a href="https://instagram.com/alos16.libro" target="_blank" rel="noopener">@alos16.libro</a> · <a href="/legales.html">Términos y privacidad</a></span>
   </div>
 </footer>
+<script>
+  // Mensaje de aviso por WhatsApp con los datos que dejó en el formulario
+  try {
+    const d = JSON.parse(sessionStorage.getItem('compra') || 'null');
+    if (d && d.nombre) {
+      let t = `Hola, soy ${d.nombre}. Ya pagué el libro "Lo que me hubiera gustado aprender a los 16". Mi WhatsApp: ${d.whatsapp}.`;
+      if (d.para) t += ` Es un regalo para ${d.para}.`;
+      document.getElementById('btn-avisar').href = 'https://wa.me/5493731456632' + '?text=' + encodeURIComponent(t);
+      document.getElementById('avisar').hidden = false;
+    }
+  } catch (e) {}
+</script>
 </body>
 </html>

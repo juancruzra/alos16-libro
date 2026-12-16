@@ -228,7 +228,7 @@
       </ol>
     </div>
 
-    <form class="formhoja" name="compra" method="POST" action="/confirmacion.html" data-netlify="true" netlify-honeypot="bot-field">
+    <form class="formhoja" id="form-compra" name="compra" method="POST" action="/confirmacion.html" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="compra">
       <p class="hp"><label>No completar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
@@ -325,6 +325,29 @@
   const pintar = () => barra.classList.toggle('on', !enHero && !enForm);
   new IntersectionObserver(e => { enHero = e[0].isIntersecting; pintar(); }).observe(hero);
   new IntersectionObserver(e => { enForm = e[0].isIntersecting; pintar(); }).observe(form);
+
+  // Envío del formulario: se guarda en Netlify Forms y después se pasa a la página de pago.
+  // Si el guardado falla (o el sitio está en otro hosting), igual sigue al pago y guarda los datos
+  // en el navegador para que la página de pago ofrezca avisar por WhatsApp.
+  const fc = document.getElementById('form-compra');
+  fc.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const btn = fc.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Un segundo…';
+    const datos = new FormData(fc);
+    let guardado = false;
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(datos).toString() });
+      guardado = r.ok;
+    } catch (e) {}
+    try {
+      sessionStorage.setItem('compra', JSON.stringify({
+        nombre: datos.get('nombre') || '', whatsapp: datos.get('whatsapp') || '',
+        para: datos.get('es_regalo') ? (datos.get('regalo_para') || '') : '', guardado
+      }));
+    } catch (e) {}
+    location.href = '/confirmacion.html';
+  });
 </script>
 </body>
 </html>
