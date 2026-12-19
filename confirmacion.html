@@ -19,35 +19,26 @@
 
 <main class="pagina cuadriculado">
   <div class="wrap">
-    <p class="progreso"><span>Tus datos</span><i></i><b>Pago</b><i></i><span>Te llega por WhatsApp</span></p>
+    <p class="progreso"><span>Tus datos</span><i></i><b>Pago</b><i></i><span>Te llega por mail</span></p>
     <h1>Último paso: el pago.</h1>
-    <p class="lead">Ya tenemos tus datos. Pagá con Mercado Pago y te mandamos el libro por WhatsApp.</p>
+    <p class="lead">Ya tenemos tus datos. Pagá con Mercado Pago y te mandamos el e-book por mail.</p>
 
     <div class="ticket">
-      <div class="fila"><span>Lo que me hubiera gustado aprender a los 16</span><strong>$11.998</strong></div>
+      <div class="fila"><span>Lo que me hubiera gustado aprender a los 16 (e-book)</span><strong>$11.998</strong></div>
       <a class="btn ancho" href="https://mpago.li/1hL8MtV">Pagar con Mercado Pago</a>
       <small>Se abre la página segura de Mercado Pago.</small>
-      <div class="aviso">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
-        <p><b>Tu ejemplar es personal.</b> El PDF va a llevar en cada página una marca de agua con tu nombre y tu WhatsApp. Por favor, no lo reenvíes: así podemos seguir haciendo cosas como esta.</p>
-      </div>
+      <p class="garantia centrada"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Garantía de 7 días:</b> si no te gusta, te devolvemos el dinero. Sin preguntas.</span></p>
     </div>
 
     <h2>Qué pasa después</h2>
     <ul>
-      <li>Cuando se acredite el pago, te mandamos el libro por WhatsApp en menos de 12 horas (y por mail, si nos dejaste uno).</li>
-      <li>Junto con el libro va el link a los 16 recursos descargables.</li>
+      <li>Cuando se acredite el pago, te mandamos el e-book por mail en menos de 12 horas (y por WhatsApp, si nos dejaste tu número). Si no lo ves, revisá la carpeta de spam.</li>
+      <li>Junto con el e-book va el link a los 16 recursos descargables.</li>
       <li>Si es un regalo, te mandamos también el certificado para imprimir.</li>
     </ul>
 
-    <div id="avisar" hidden>
-      <h2>¿Ya pagaste? Avisanos por WhatsApp</h2>
-      <p>Así te ubicamos más rápido y te mandamos el libro apenas veamos el pago.</p>
-      <p style="margin-top:16px"><a class="btn linea" id="btn-avisar" href="https://wa.me/5493731456632" target="_blank" rel="noopener">Avisar por WhatsApp</a></p>
-    </div>
-
-    <h2>¿Pagás desde una cuenta a nombre de otra persona?</h2>
-    <p>No pasa nada. Mandanos el comprobante por WhatsApp al <a href="https://wa.me/5493731456632" target="_blank" rel="noopener"><b>3731 456632</b></a> y te lo enviamos igual.</p>
+    <h2>¿Tenés alguna duda?</h2>
+    <p>Escribinos por WhatsApp al <a href="https://wa.me/5493731456632" target="_blank" rel="noopener"><b>3731 456632</b></a>.</p>
   </div>
 </main>
 
@@ -57,17 +48,5 @@
     <span>© 2026 Juan Cruz Rivero Aspek · <a href="https://instagram.com/alos16.libro" target="_blank" rel="noopener">@alos16.libro</a> · <a href="/legales.html">Términos y privacidad</a></span>
   </div>
 </footer>
-<script>
-  // Mensaje de aviso por WhatsApp con los datos que dejó en el formulario
-  try {
-    const d = JSON.parse(sessionStorage.getItem('compra') || 'null');
-    if (d && d.nombre) {
-      let t = `Hola, soy ${d.nombre}. Ya pagué el libro "Lo que me hubiera gustado aprender a los 16". Mi WhatsApp: ${d.whatsapp}.`;
-      if (d.para) t += ` Es un regalo para ${d.para}.`;
-      document.getElementById('btn-avisar').href = 'https://wa.me/5493731456632' + '?text=' + encodeURIComponent(t);
-      document.getElementById('avisar').hidden = false;
-    }
-  } catch (e) {}
-</script>
 </body>
 </html>

@@ -311,3 +311,8 @@ footer .logo b{color:var(--tinta)}
 section[id]{scroll-margin-top:72px}
 .personajes{width:100%;border:2px solid var(--tinta);border-radius:3px;background:var(--hoja)}
 .tira[hidden]{display:none}
+/* Garantía */
+.garantia{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:16px;color:var(--tinta);max-width:44ch;line-height:1.4}
+.garantia svg{flex:none;color:var(--verde);margin-top:1px}
+.garantia.centrada{justify-content:center;margin:14px auto 0;font-size:15px;text-align:left}
+.precio span{line-height:1.35}
